@@ -1,0 +1,8 @@
+build_from:
+  aarch64: ghcr.io/home-assistant/aarch64-base-debian:bookworm
+  armv7: ghcr.io/home-assistant/armv7-base-debian:bookworm
+labels:
+  org.opencontainers.image.title: "Home Assistant Add-on: NASPi Control"
+  org.opencontainers.image.description: "Fan control, power button and OLED stats for the Geekworm X-C1."
+  org.opencontainers.image.source: "https://github.com/NickDub/homeassistant_addons"
+  org.opencontainers.image.licenses: "MIT"

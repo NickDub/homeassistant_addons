@@ -1,0 +1,103 @@
+configuration:
+  device_name:
+    name: Device name
+    description: >-
+      Name of the device shown in Home Assistant (MQTT discovery) and used to build entity ids.
+  gpio_chip:
+    name: GPIO chip
+    description: >-
+      Number of the /dev/gpiochipN used for the GPIO lines (0 on Raspberry Pi 3/4).
+  i2c_bus:
+    name: I2C bus
+    description: Number of the I2C bus of the OLED (/dev/i2c-N).
+  fan_enabled:
+    name: Enable fan control
+    description: Drives the X-C1 fan with PWM on GPIO18.
+  fan_pwm_frequency:
+    name: Fan PWM frequency (Hz)
+    description: Software PWM frequency. The vendor script uses 2000 Hz.
+  fan_hysteresis:
+    name: Fan hysteresis (°C)
+    description: >-
+      The fan only slows down once the temperature is this many degrees below the
+      threshold of the current step, to avoid constant speed changes.
+  fan_curve:
+    name: Fan curve
+    description: >-
+      Steps of the automatic mode. A speed (%) applies when the CPU temperature is
+      strictly above the step temperature. Below the lowest step the fan is stopped.
+  button_enabled:
+    name: Enable power button
+    description: Watches the X-C1 power button signal (GPIO4) and keeps the boot line (GPIO17) high.
+  button_action:
+    name: Power button action
+    description: >-
+      system = reboot / shut down the host through the Supervisor and notify Home Assistant.
+      event_only = only notify Home Assistant, an automation decides what to do.
+  soft_shutdown:
+    name: Cut power after shutdown (experimental)
+    description: >-
+      Pulses GPIO27 (vendor x-c1-softsd.sh behaviour) when the power button requests a shutdown.
+  display_enabled:
+    name: Enable OLED display
+    description: Shows system statistics on an SSD1306 OLED connected to the I2C bus.
+  flip_display:
+    name: Rotate display 180°
+    description: Use it if the text is upside down.
+  contrast:
+    name: Display contrast
+    description: Brightness of the OLED, from 0 to 255.
+  font:
+    name: Font
+    description: Font used for the texts.
+  default_duration:
+    name: Default screen duration (s)
+    description: Seconds a screen stays displayed when it has no duration of its own.
+  screens:
+    name: Screens
+    description: >-
+      Screens shown in rotation, in this order (network, cpu, memory, storage, fan,
+      system, clock, static). Each one accepts an optional duration in seconds and a limit
+      (number of times it is shown; once reached it is dropped). When every screen has reached
+      its limit, the system screen is shown.
+  temperature_unit:
+    name: Temperature unit
+    description: Unit of the temperatures shown on the OLED (Home Assistant entities stay in °C).
+  datetime_format:
+    name: Date and time format
+    description: strftime format of the {datetime} placeholder.
+  static_text:
+    name: Static screen text
+    description: >-
+      Text of the static screen. Placeholders - {hostname}, {ip}, {uptime}, {temperature}, {cpu},
+      {memory}, {disk}, {fan_speed}, {fan_mode}, {os_version}, {core_version}, {datetime}.
+  static_text_scroll:
+    name: Scroll long static text
+    description: Scroll the static text on a sine wave when it is wider than the display, otherwise wrap it.
+  scroll_amplitude:
+    name: Scroll amplitude
+    description: Height of the sine wave of the scrolling text, in pixels (0 = straight line).
+  graceful_exit_text:
+    name: Text shown when the add-on stops
+    description: Same placeholders as the static text. Leave empty to blank the display.
+  mqtt_host:
+    name: MQTT host (optional)
+    description: Leave empty to use the MQTT broker add-on detected by Home Assistant.
+  mqtt_port:
+    name: MQTT port (optional)
+    description: Only used with a manual MQTT host.
+  mqtt_username:
+    name: MQTT username (optional)
+    description: Only used with a manual MQTT host.
+  mqtt_password:
+    name: MQTT password (optional)
+    description: Only used with a manual MQTT host.
+  mqtt_discovery_prefix:
+    name: MQTT discovery prefix
+    description: Must match the discovery prefix of the MQTT integration.
+  publish_interval:
+    name: Publish interval (s)
+    description: Seconds between sensor updates sent to Home Assistant.
+  log_level:
+    name: Log level
+    description: Verbosity of the add-on logs.

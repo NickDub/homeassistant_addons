@@ -1,0 +1,99 @@
+name: "NASPi Control (Geekworm X-C1)"
+description: "Fan control, power button and SSD1306 OLED stats for a Raspberry Pi with a Geekworm X-C1 board."
+version: "0.1.0"
+slug: "naspi_control"
+init: false
+boot: auto
+hassio_api: true
+hassio_role: manager
+apparmor: false
+arch:
+  - aarch64
+  - armv7
+services:
+  - mqtt:want
+devices:
+  - /dev/i2c-1
+  - /dev/gpiochip0
+privileged:
+  - SYS_RAWIO
+  - SYS_ADMIN
+options:
+  device_name: "NASPi"
+  gpio_chip: 0
+  i2c_bus: 1
+  fan_enabled: true
+  fan_pwm_frequency: 2000
+  fan_hysteresis: 2
+  fan_curve:
+    - temp: 25
+      speed: 40
+    - temp: 32
+      speed: 45
+    - temp: 40
+      speed: 50
+    - temp: 50
+      speed: 60
+    - temp: 60
+      speed: 85
+    - temp: 70
+      speed: 100
+  button_enabled: true
+  button_action: "system"
+  soft_shutdown: false
+  display_enabled: true
+  flip_display: false
+  contrast: 143
+  font: "PixelOperator"
+  default_duration: 5
+  screens:
+    - name: network
+    - name: cpu
+    - name: memory
+    - name: storage
+    - name: fan
+    - name: system
+  temperature_unit: "C"
+  datetime_format: "%d/%m/%Y %H:%M:%S"
+  static_text: "{hostname} - {ip}"
+  static_text_scroll: true
+  scroll_amplitude: 6
+  graceful_exit_text: "Exited at {datetime}"
+  mqtt_discovery_prefix: "homeassistant"
+  publish_interval: 10
+  log_level: "info"
+schema:
+  device_name: "str"
+  gpio_chip: "int(0,10)"
+  i2c_bus: "int(0,20)"
+  fan_enabled: "bool"
+  fan_pwm_frequency: "int(50,10000)"
+  fan_hysteresis: "int(0,10)"
+  fan_curve:
+    - temp: "int(0,110)"
+      speed: "int(0,100)"
+  button_enabled: "bool"
+  button_action: "list(system|event_only)"
+  soft_shutdown: "bool"
+  display_enabled: "bool"
+  flip_display: "bool"
+  contrast: "int(0,255)"
+  font: "list(PixelOperator|DotMatrix)"
+  default_duration: "int(1,120)"
+  screens:
+    - name: "list(network|cpu|memory|storage|fan|system|clock|static)"
+      duration: "int(1,120)?"
+      limit: "int(0,100)?"
+  temperature_unit: "list(C|F)"
+  datetime_format: "str"
+  static_text: "str"
+  static_text_scroll: "bool"
+  scroll_amplitude: "int(0,12)"
+  graceful_exit_text: "str?"
+  mqtt_host: "str?"
+  mqtt_port: "port?"
+  mqtt_username: "str?"
+  mqtt_password: "password?"
+  mqtt_discovery_prefix: "str"
+  publish_interval: "int(2,300)"
+  log_level: "list(debug|info|warning|error)"

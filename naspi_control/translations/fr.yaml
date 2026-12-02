@@ -1,0 +1,103 @@
+configuration:
+  device_name:
+    name: Nom de l'appareil
+    description: >-
+      Nom affiché dans Home Assistant (découverte MQTT), utilisé pour construire les identifiants d'entités.
+  gpio_chip:
+    name: Puce GPIO
+    description: >-
+      Numéro du /dev/gpiochipN utilisé pour les GPIO (0 sur Raspberry Pi 3/4).
+  i2c_bus:
+    name: Bus I2C
+    description: Numéro du bus I2C de l'OLED (/dev/i2c-N).
+  fan_enabled:
+    name: Activer le contrôle du ventilateur
+    description: Pilote le ventilateur du X-C1 en PWM sur GPIO18.
+  fan_pwm_frequency:
+    name: Fréquence PWM du ventilateur (Hz)
+    description: Fréquence du PWM logiciel. Le script du fabricant utilise 2000 Hz.
+  fan_hysteresis:
+    name: Hystérésis du ventilateur (°C)
+    description: >-
+      Le ventilateur ne ralentit que lorsque la température est descendue de ce nombre de degrés
+      sous le seuil du palier courant, pour éviter les changements de vitesse incessants.
+  fan_curve:
+    name: Courbe du ventilateur
+    description: >-
+      Paliers du mode automatique. Une vitesse (%) s'applique quand la température CPU est
+      strictement supérieure à la température du palier. Sous le premier palier, le ventilateur est arrêté.
+  button_enabled:
+    name: Activer le bouton power
+    description: Surveille le signal du bouton power du X-C1 (GPIO4) et maintient la ligne de boot (GPIO17) à l'état haut.
+  button_action:
+    name: Action du bouton power
+    description: >-
+      system = redémarre / éteint l'hôte via le Supervisor et notifie Home Assistant.
+      event_only = notifie seulement Home Assistant, une automatisation décide de la suite.
+  soft_shutdown:
+    name: Couper l'alimentation après l'arrêt (expérimental)
+    description: >-
+      Envoie l'impulsion GPIO27 (comportement de x-c1-softsd.sh) quand le bouton power demande un arrêt.
+  display_enabled:
+    name: Activer l'écran OLED
+    description: Affiche les statistiques système sur un OLED SSD1306 branché sur le bus I2C.
+  flip_display:
+    name: Rotation de l'écran à 180°
+    description: À activer si le texte est à l'envers.
+  contrast:
+    name: Contraste de l'écran
+    description: Luminosité de l'OLED, de 0 à 255.
+  font:
+    name: Police
+    description: Police utilisée pour les textes.
+  default_duration:
+    name: Durée d'écran par défaut (s)
+    description: Secondes pendant lesquelles un écran reste affiché s'il n'a pas de durée propre.
+  screens:
+    name: Écrans
+    description: >-
+      Écrans affichés en rotation, dans cet ordre (network, cpu, memory, storage, fan,
+      system, clock, static). Chacun accepte une durée optionnelle en secondes et une limite
+      (nombre d'affichages ; une fois atteinte, il est retiré). Quand tous les écrans ont atteint
+      leur limite, l'écran system est affiché.
+  temperature_unit:
+    name: Unité de température
+    description: Unité des températures affichées sur l'OLED (les entités Home Assistant restent en °C).
+  datetime_format:
+    name: Format de date et heure
+    description: Format strftime du paramètre {datetime}.
+  static_text:
+    name: Texte de l'écran statique
+    description: >-
+      Texte de l'écran statique. Paramètres - {hostname}, {ip}, {uptime}, {temperature}, {cpu},
+      {memory}, {disk}, {fan_speed}, {fan_mode}, {os_version}, {core_version}, {datetime}.
+  static_text_scroll:
+    name: Faire défiler le texte statique long
+    description: Fait défiler le texte sur une sinusoïde quand il dépasse la largeur de l'écran, sinon le coupe en lignes.
+  scroll_amplitude:
+    name: Amplitude du défilement
+    description: Hauteur de la sinusoïde du texte défilant, en pixels (0 = ligne droite).
+  graceful_exit_text:
+    name: Texte affiché à l'arrêt de l'add-on
+    description: Mêmes paramètres que le texte statique. Laisser vide pour éteindre l'affichage.
+  mqtt_host:
+    name: Hôte MQTT (optionnel)
+    description: Laisser vide pour utiliser le broker MQTT détecté par Home Assistant.
+  mqtt_port:
+    name: Port MQTT (optionnel)
+    description: Utilisé uniquement avec un hôte MQTT manuel.
+  mqtt_username:
+    name: Utilisateur MQTT (optionnel)
+    description: Utilisé uniquement avec un hôte MQTT manuel.
+  mqtt_password:
+    name: Mot de passe MQTT (optionnel)
+    description: Utilisé uniquement avec un hôte MQTT manuel.
+  mqtt_discovery_prefix:
+    name: Préfixe de découverte MQTT
+    description: Doit correspondre au préfixe de découverte de l'intégration MQTT.
+  publish_interval:
+    name: Intervalle de publication (s)
+    description: Secondes entre deux mises à jour des capteurs envoyées à Home Assistant.
+  log_level:
+    name: Niveau de log
+    description: Verbosité des logs de l'add-on.

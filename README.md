@@ -24,6 +24,10 @@ Easiest way to install these addons is to add the repository to Home Assistant:
 
 Project for displaying onto an I2C OLED 0.91" 128x32 on a RPi
 
+### NASPi Control
+
+Geekworm X-C1 case add-on: fan control, power button events and stats on a 128x64 SSD1306 OLED, exposed to Home Assistant through MQTT. See [naspi_control](./naspi_control/README.md).
+
 <!-- Badges -->
 
 [release-badge]: https://img.shields.io/github/v/release/NickDub/homeassistant_addons?style=flat-square
